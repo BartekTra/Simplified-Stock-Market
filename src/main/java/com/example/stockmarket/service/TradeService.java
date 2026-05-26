@@ -25,7 +25,6 @@ public class TradeService {
 
     /**
      * Executes a buy or sell trade for exactly 1 unit of stock.
-     * <p>
      * Concurrency guarantees:
      * - REPEATABLE_READ isolation prevents non-repeatable reads
      * - PESSIMISTIC_WRITE locks on BankStock serialise concurrent trades for the same stock
@@ -42,7 +41,7 @@ public class TradeService {
     }
 
     private void executeBuy(String walletId, String stockName) {
-        // 1. Lock the bank stock row — serialise all operations on this stock
+        // 1. Lock the bank stock row - serialise all operations on this stock
         BankStock bankStock = bankStockRepository.findByNameWithLock(stockName)
                 .orElseThrow(() -> new StockNotFoundException(stockName));
 

@@ -26,7 +26,7 @@ public interface WalletStockRepository extends JpaRepository<WalletStock, Wallet
     Optional<WalletStock> findByWalletIdAndStockName(String walletId, String stockName);
 
     /**
-     * Acquires a pessimistic write lock on a wallet stock row.
+     * Pessimistic write lock on a wallet stock row.
      * Used during sell operations to prevent double-spend.
      */
     @Lock(LockModeType.PESSIMISTIC_WRITE)

@@ -4,6 +4,7 @@ import com.example.stockmarket.dto.AuditLogEntryDto;
 import com.example.stockmarket.dto.AuditLogResponse;
 import com.example.stockmarket.repository.AuditLogRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +22,7 @@ public class AuditLogService {
      */
     @Transactional(readOnly = true)
     public AuditLogResponse getLog() {
-        List<AuditLogEntryDto> entries = auditLogRepository.findAllByOrderByIdAsc().stream()
+        List<AuditLogEntryDto> entries = auditLogRepository.findAllByOrderByIdAsc(PageRequest.of(0, 10_000)).stream()
                 .map(e -> new AuditLogEntryDto(e.getType(), e.getWalletId(), e.getStockName()))
                 .toList();
         return new AuditLogResponse(entries);

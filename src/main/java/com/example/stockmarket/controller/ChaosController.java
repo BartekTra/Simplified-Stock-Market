@@ -13,12 +13,12 @@ public class ChaosController {
 
     /**
      * Kills the current JVM process.
-     * Sends 200 response first, then halts the JVM after a short delay
+     * Sends 200 response first, then halts the JVM after a short delay 50ms
      * to give the response time to flush to the client.
      */
     @PostMapping
     public ResponseEntity<Void> chaos() {
-        log.warn("CHAOS endpoint invoked — JVM will halt in ~50ms");
+        log.warn("CHAOS endpoint invoked - JVM will halt in ~50ms");
 
         Thread haltThread = new Thread(() -> {
             try {
